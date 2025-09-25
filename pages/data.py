@@ -26,6 +26,14 @@ st.bar_chart(df.set_index('연도'))
 
 st.subheader('2024년 매출과 비용 비율 (파이 차트)')
 import matplotlib.pyplot as plt
+from matplotlib import font_manager, rc
+import os
+
+# NanumGothic 폰트 경로 지정 및 설정
+font_path = os.path.join(os.path.dirname(__file__), '../fonts/NanumGothic-Regular.ttf')
+font_manager.fontManager.addfont(font_path)
+plt.rc('font', family='NanumGothic')
+
 fig, ax = plt.subplots()
 labels = ['매출', '비용']
 sizes = [df.loc[df['연도'] == 2024, '매출'].values[0], df.loc[df['연도'] == 2024, '비용'].values[0]]
